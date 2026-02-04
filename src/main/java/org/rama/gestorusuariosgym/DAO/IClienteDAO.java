@@ -6,8 +6,8 @@ import java.util.List;
 
 //acceso a la db
 public interface IClienteDAO {
-    List<Cliente> listarClientes();
-    boolean agregarCliente(Cliente cliente);
-    boolean eliminarClientePorID(Cliente cliente);
-    boolean modificarCliente(Cliente cliente);
+    List<Cliente> list();
+    boolean insert(Cliente cliente);
+    boolean delete(Cliente cliente);
+    boolean update(Cliente cliente);
 }

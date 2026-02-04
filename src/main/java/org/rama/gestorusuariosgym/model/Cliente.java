@@ -1,5 +1,6 @@
 package org.rama.gestorusuariosgym.model;
 
+import java.time.LocalDate;
 import java.util.Objects;
 
 //clase modelo
@@ -9,15 +10,17 @@ public class Cliente {
     private String nombre;
     private String dni;
     private String contacto;
-    private String fecha;
+    private LocalDate fechaInicio;
+    private LocalDate fechaVencimiento;
+    private String estado;
     private double cuota;
 
-    //agregar
+
     public Cliente( String nombre, String dni, String contacto, String fecha, double cuota) {
         this.nombre = nombre;
         this.dni = dni;
         this.contacto = contacto;
-        this.fecha = fecha;
+        this.fechaInicio = LocalDate.parse(fecha);
         this.cuota = cuota;
     }
 
@@ -26,6 +29,7 @@ public class Cliente {
         this.id = id;
     }
 
+
     public Cliente(int id){
         this.id=id;
     }
@@ -33,10 +37,8 @@ public class Cliente {
     public Cliente(){}
 
 
-    public int getId() {
-        return id;
-    }
 
+    //getters;
     public String getNombre() {
         return nombre;
     }
@@ -49,14 +51,53 @@ public class Cliente {
         return contacto;
     }
 
-    public String getFecha() {
-        return fecha;
+    public LocalDate getFechaInicio() {
+        return fechaInicio;
+    }
+
+    public LocalDate getFechaVencimiento(){
+        return this.fechaVencimiento;
     }
 
     public double getCuota() {
         return cuota;
     }
 
+    public String getEstado() {
+        return fechaVencimiento.isBefore(fechaInicio) ? "Inactivo" : "Activo";
+    }
+
+    //fin getters
+
+    //setters
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public void setDni(String dni) {
+        this.dni = dni;
+    }
+
+    public void setContacto(String contacto) {
+        this.contacto = contacto;
+    }
+
+    public void setCuota(double cuota) {
+        this.cuota = cuota;
+    }
+
+    public void setEstado(String estado) {
+        this.estado = estado;
+    }
+
+    public void setFechaVencimiento(LocalDate fechaVencimiento) {
+        this.fechaVencimiento = fechaVencimiento;
+    }
+
+    public void setFechaInicio(LocalDate fechaInicio) {
+        this.fechaInicio = fechaInicio;
+    }
+    //fin setters
 
     @Override
     public boolean equals(Object object) {
@@ -77,7 +118,8 @@ public class Cliente {
                 ", nombre='" + nombre + '\'' +
                 ", dni='" + dni + '\'' +
                 ", contacto='" + contacto + '\'' +
-                ", fecha='" + fecha + '\'' +
+                ", fechaInicio='" + fechaInicio + '\'' +
+                ", FechaVencimiento = "+fechaVencimiento+'\''+
                 ", cuota=" + cuota +
                 '}';
     }

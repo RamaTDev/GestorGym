@@ -11,7 +11,7 @@ import java.util.List;
 
 public class ClienteDAO implements IClienteDAO{
     @Override
-    public List<Cliente> listarClientes() {
+    public List<Cliente> list() {
         List<Cliente> clientes = new ArrayList<>();
 
         PreparedStatement ps;
@@ -47,7 +47,7 @@ public class ClienteDAO implements IClienteDAO{
     }
 
     @Override
-    public boolean agregarCliente(Cliente cliente) {
+    public boolean insert(Cliente cliente) {
         PreparedStatement ps;
         String sql = "INSERT INTO clientes(nombre,dni,contacto,cuota,fechaIngreso) "+"VALUES(?,?,?,?,?)";
         Connection con = ConnectionDB.getConnection();
@@ -58,7 +58,7 @@ public class ClienteDAO implements IClienteDAO{
             ps.setString(2,cliente.getDni());
             ps.setString(3,cliente.getContacto());
             ps.setDouble(4,cliente.getCuota());
-            ps.setString(5,cliente.getFecha());
+            ps.setString(   5,cliente.getFechaInicio().toString());
             res=ps.execute();
         } catch (Exception e) {
             System.out.println("Error al agregar: "+e.getMessage());
@@ -73,12 +73,12 @@ public class ClienteDAO implements IClienteDAO{
     }
 
     @Override
-    public boolean eliminarClientePorID(Cliente cliente) {
+    public boolean delete(Cliente cliente) {
         return false;
     }
 
     @Override
-    public boolean modificarCliente(Cliente cliente) {
+    public boolean update(Cliente cliente) {
         return false;
     }
 }
