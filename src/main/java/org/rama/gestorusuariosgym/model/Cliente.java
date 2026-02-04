@@ -39,6 +39,12 @@ public class Cliente {
 
 
     //getters;
+
+
+    public int getId() {
+        return id;
+    }
+
     public String getNombre() {
         return nombre;
     }

@@ -74,11 +74,49 @@ public class ClienteDAO implements IClienteDAO{
 
     @Override
     public boolean delete(Cliente cliente) {
-        return false;
+        PreparedStatement ps;
+        String sql = "DELETE FROM clientes WHERE id = ?";
+        Connection con = ConnectionDB.getConnection();
+        boolean res = false;
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setInt(1,cliente.getId());
+            res=ps.execute();
+        } catch (Exception e) {
+            System.out.println("Error al eliminar: "+e.getMessage());
+        }finally {
+            try {
+                con.close();
+            } catch (Exception e) {
+                System.out.println("error al cerrar la base de datos: "+e.getMessage());
+            }
+        }
+        return res;
     }
 
     @Override
     public boolean update(Cliente cliente) {
-        return false;
+        PreparedStatement ps;
+        String sql = "UPDATE clientes SET nombre=? contacto=? cuota=? fechaIngreso=?  WHERE id=?";
+        Connection con = ConnectionDB.getConnection();
+        boolean res = false;
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setString(1,cliente.getNombre());
+            ps.setString(2,cliente.getContacto());
+            ps.setDouble(3,cliente.getCuota());
+            ps.setString(4,cliente.getFechaInicio().toString());
+            ps.setInt(5,cliente.getId());
+            res=ps.execute();
+        } catch (Exception e) {
+            System.out.println("Error al actualizar: "+e.getMessage());
+        }finally {
+            try {
+                con.close();
+            } catch (Exception e) {
+                System.out.println("error al cerrar la base de datos: "+e.getMessage());
+            }
+        }
+        return res;
     }
 }

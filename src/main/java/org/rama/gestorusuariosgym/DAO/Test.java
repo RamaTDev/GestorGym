@@ -14,5 +14,6 @@ public class Test {
        List<Cliente> clientes = clienteDAO.list();
        clientes.forEach(System.out::println);
 
+
     }
 }
