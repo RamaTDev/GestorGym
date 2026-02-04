@@ -11,16 +11,19 @@ public class Cliente {
     private String contacto;
     private String fecha;
     private double cuota;
-    private int estado; // 0 inactivo, 1 activo
 
-    public Cliente(int id, String nombre, String dni, String contacto, String fecha, double cuota, int estado) {
-        this.id = id;
+    //agregar
+    public Cliente( String nombre, String dni, String contacto, String fecha, double cuota) {
         this.nombre = nombre;
         this.dni = dni;
         this.contacto = contacto;
         this.fecha = fecha;
         this.cuota = cuota;
-        this.estado = estado;
+    }
+
+    public Cliente(int id, String nombre, String dni, String contacto, String fecha, double cuota) {
+        this(nombre,dni,contacto,fecha,cuota);
+        this.id = id;
     }
 
     public Cliente(int id){
@@ -54,9 +57,6 @@ public class Cliente {
         return cuota;
     }
 
-    public int getEstado() {
-        return estado;
-    }
 
     @Override
     public boolean equals(Object object) {
@@ -79,7 +79,6 @@ public class Cliente {
                 ", contacto='" + contacto + '\'' +
                 ", fecha='" + fecha + '\'' +
                 ", cuota=" + cuota +
-                ", estado=" + estado +
                 '}';
     }
 }
