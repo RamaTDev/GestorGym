@@ -14,6 +14,7 @@ public class ClienteService implements  IClienteService{
     @Override
     public void agregarCliente(Cliente cliente) {
         cliente.setFechaIngreso(LocalDate.now());
+        cliente.setVencimiento(cliente.getFechaIngreso().plusDays(30));
         clienteDAO.insert(cliente);
     }
 

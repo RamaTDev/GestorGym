@@ -11,21 +11,21 @@ public class Cliente {
     private String dni;
     private String contacto;
     private LocalDate fechaIngreso;
-    private LocalDate fechaVencimiento;
-    private String estado;
+    private LocalDate vencimiento;
     private double cuota;
 
 
-    public Cliente( String nombre, String dni, String contacto, String fecha, double cuota) {
+    public Cliente( String nombre, String dni, String contacto,double cuota) {
         this.nombre = nombre;
         this.dni = dni;
         this.contacto = contacto;
-        this.fechaIngreso = LocalDate.parse(fecha);
         this.cuota = cuota;
     }
 
-    public Cliente(int id, String nombre, String dni, String contacto, String fecha, double cuota) {
-        this(nombre,dni,contacto,fecha,cuota);
+    public Cliente(int id, String nombre, String dni, String contacto, String fecha, String vencimiento,double cuota) {
+        this(nombre,dni,contacto,cuota);
+        this.fechaIngreso = LocalDate.parse(fecha);
+        this.vencimiento = LocalDate.parse(vencimiento);
         this.id = id;
     }
 
@@ -58,8 +58,8 @@ public class Cliente {
         return fechaIngreso;
     }
 
-    public LocalDate getFechaVencimiento(){
-        return this.fechaVencimiento;
+    public LocalDate getVencimiento(){
+        return this.vencimiento;
     }
 
     public double getCuota() {
@@ -67,7 +67,10 @@ public class Cliente {
     }
 
     public String getEstado() {
-        return fechaVencimiento.isBefore(fechaIngreso) ? "Inactivo" : "Activo";
+        if(vencimiento == null)
+            return "Sin Fecha";
+        else
+            return vencimiento.isBefore(fechaIngreso) ? "Inactivo" : "Activo";
     }
 
     //fin getters
@@ -89,12 +92,8 @@ public class Cliente {
         this.cuota = cuota;
     }
 
-    public void setEstado(String estado) {
-        this.estado = estado;
-    }
-
-    public void setFechaVencimiento(LocalDate fechaVencimiento) {
-        this.fechaVencimiento = fechaVencimiento;
+    public void setVencimiento(LocalDate vencimiento) {
+        this.vencimiento = vencimiento;
     }
 
     public void setFechaIngreso(LocalDate fechaIngreso) {
@@ -122,7 +121,7 @@ public class Cliente {
                 ", dni='" + dni + '\'' +
                 ", contacto='" + contacto + '\'' +
                 ", fechaIngreso='" + fechaIngreso + '\'' +
-                ", FechaVencimiento = "+fechaVencimiento+'\''+
+                ", FechaVencimiento = "+ vencimiento +'\''+
                 ", cuota=" + cuota +
                 '}';
     }

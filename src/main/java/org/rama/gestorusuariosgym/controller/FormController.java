@@ -1,5 +1,7 @@
 package org.rama.gestorusuariosgym.controller;
 
+import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -124,7 +126,7 @@ public class FormController implements Initializable {
        String nombre = campoNombre.getText();
        String dni = campoDni.getText();
        String contacto = campoContacto.getText();
-       Cliente cliente = new Cliente(nombre,dni,contacto,fechaActual.getText(),20000);
+       Cliente cliente = new Cliente(nombre,dni,contacto,20000);
        clienteService.agregarCliente(cliente);
        //falta ver como solucionar el tema de la cuota para agregar
     }
@@ -142,9 +144,8 @@ public class FormController implements Initializable {
     //bind boton
     private void bindBoton(){
         botonAccion.disableProperty().bind(campoNombre.textProperty().isEmpty().
-                or(campoContacto.textProperty().isEmpty().
                         or(campoDni.textProperty().isEmpty().
-                                or(choicebox.valueProperty().isNull()))));
+                                or(choicebox.valueProperty().isNull())));
 
 
     }

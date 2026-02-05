@@ -6,5 +6,6 @@ module org.rama.gestorusuariosgym {
     requires java.sql;
 
     opens org.rama.gestorusuariosgym.controller to javafx.fxml;
+    opens org.rama.gestorusuariosgym.model to javafx.base;
     exports org.rama.gestorusuariosgym;
 }

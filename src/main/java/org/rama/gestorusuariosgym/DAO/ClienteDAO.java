@@ -28,8 +28,9 @@ public class ClienteDAO implements IClienteDAO{
                 String dni = rs.getString("dni");
                 String contacto = rs.getString("contacto");
                 String fechaIngreso = rs.getString("fechaIngreso");
+                String vencimiento = rs.getString("vencimiento");
                 double cuota = rs.getDouble("cuota");
-                Cliente cliente = new Cliente(id,nombre,dni,contacto,fechaIngreso,cuota);
+                Cliente cliente = new Cliente(id,nombre,dni,contacto,fechaIngreso,vencimiento,cuota);
                 clientes.add(cliente);
             }
 
@@ -49,7 +50,7 @@ public class ClienteDAO implements IClienteDAO{
     @Override
     public boolean insert(Cliente cliente) {
         PreparedStatement ps;
-        String sql = "INSERT INTO clientes(nombre,dni,contacto,cuota,fechaIngreso) "+"VALUES(?,?,?,?,?)";
+        String sql = "INSERT INTO clientes(nombre,dni,contacto,cuota,fechaIngreso,vencimiento) "+"VALUES(?,?,?,?,?,?)";
         Connection con = ConnectionDB.getConnection();
         boolean res = false;
         try {
@@ -58,7 +59,8 @@ public class ClienteDAO implements IClienteDAO{
             ps.setString(2,cliente.getDni());
             ps.setString(3,cliente.getContacto());
             ps.setDouble(4,cliente.getCuota());
-            ps.setString(   5,cliente.getFechaIngreso().toString());
+            ps.setString(5,cliente.getFechaIngreso().toString());
+            ps.setString(6,cliente.getVencimiento().toString());
             res=ps.execute();
         } catch (Exception e) {
             System.out.println("Error al agregar: "+e.getMessage());
