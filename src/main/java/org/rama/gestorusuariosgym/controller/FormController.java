@@ -52,6 +52,7 @@ public class FormController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         choicebox.getItems().addAll("Cuota Mensual: Precio","Cuota 3 dias: Precio");
+        bindBoton();
         getFechaActual();
     }
 
@@ -117,6 +118,7 @@ public class FormController implements Initializable {
     }
 
 
+    //metodos
 
     private void handlerAgregar(){
        String nombre = campoNombre.getText();
@@ -136,4 +138,15 @@ public class FormController implements Initializable {
         LocalDate fechaNow = LocalDate.now();
         this.fechaActual.setText(fechaNow.toString());
     }
+
+    //bind boton
+    private void bindBoton(){
+        botonAccion.disableProperty().bind(campoNombre.textProperty().isEmpty().
+                or(campoContacto.textProperty().isEmpty().
+                        or(campoDni.textProperty().isEmpty().
+                                or(choicebox.valueProperty().isNull()))));
+
+
+    }
+
 }
