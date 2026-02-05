@@ -5,6 +5,7 @@ import org.rama.gestorusuariosgym.DAO.IClienteDAO;
 import org.rama.gestorusuariosgym.model.Cliente;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class ClienteService implements  IClienteService{
 
@@ -12,7 +13,12 @@ public class ClienteService implements  IClienteService{
 
     @Override
     public void agregarCliente(Cliente cliente) {
-        cliente.setFechaInicio(LocalDate.now());
+        cliente.setFechaIngreso(LocalDate.now());
         clienteDAO.insert(cliente);
     }
+
+    public List<Cliente> obtenerClientes(){
+        return clienteDAO.list();
+    }
+
 }

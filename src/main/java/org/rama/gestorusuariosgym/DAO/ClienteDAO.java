@@ -58,7 +58,7 @@ public class ClienteDAO implements IClienteDAO{
             ps.setString(2,cliente.getDni());
             ps.setString(3,cliente.getContacto());
             ps.setDouble(4,cliente.getCuota());
-            ps.setString(   5,cliente.getFechaInicio().toString());
+            ps.setString(   5,cliente.getFechaIngreso().toString());
             res=ps.execute();
         } catch (Exception e) {
             System.out.println("Error al agregar: "+e.getMessage());
@@ -105,7 +105,7 @@ public class ClienteDAO implements IClienteDAO{
             ps.setString(1,cliente.getNombre());
             ps.setString(2,cliente.getContacto());
             ps.setDouble(3,cliente.getCuota());
-            ps.setString(4,cliente.getFechaInicio().toString());
+            ps.setString(4,cliente.getFechaIngreso().toString());
             ps.setInt(5,cliente.getId());
             res=ps.execute();
         } catch (Exception e) {

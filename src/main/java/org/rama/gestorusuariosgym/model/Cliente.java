@@ -10,7 +10,7 @@ public class Cliente {
     private String nombre;
     private String dni;
     private String contacto;
-    private LocalDate fechaInicio;
+    private LocalDate fechaIngreso;
     private LocalDate fechaVencimiento;
     private String estado;
     private double cuota;
@@ -20,7 +20,7 @@ public class Cliente {
         this.nombre = nombre;
         this.dni = dni;
         this.contacto = contacto;
-        this.fechaInicio = LocalDate.parse(fecha);
+        this.fechaIngreso = LocalDate.parse(fecha);
         this.cuota = cuota;
     }
 
@@ -36,10 +36,7 @@ public class Cliente {
 
     public Cliente(){}
 
-
-
     //getters;
-
 
     public int getId() {
         return id;
@@ -57,8 +54,8 @@ public class Cliente {
         return contacto;
     }
 
-    public LocalDate getFechaInicio() {
-        return fechaInicio;
+    public LocalDate getFechaIngreso() {
+        return fechaIngreso;
     }
 
     public LocalDate getFechaVencimiento(){
@@ -70,7 +67,7 @@ public class Cliente {
     }
 
     public String getEstado() {
-        return fechaVencimiento.isBefore(fechaInicio) ? "Inactivo" : "Activo";
+        return fechaVencimiento.isBefore(fechaIngreso) ? "Inactivo" : "Activo";
     }
 
     //fin getters
@@ -100,8 +97,8 @@ public class Cliente {
         this.fechaVencimiento = fechaVencimiento;
     }
 
-    public void setFechaInicio(LocalDate fechaInicio) {
-        this.fechaInicio = fechaInicio;
+    public void setFechaIngreso(LocalDate fechaIngreso) {
+        this.fechaIngreso = fechaIngreso;
     }
     //fin setters
 
@@ -124,7 +121,7 @@ public class Cliente {
                 ", nombre='" + nombre + '\'' +
                 ", dni='" + dni + '\'' +
                 ", contacto='" + contacto + '\'' +
-                ", fechaInicio='" + fechaInicio + '\'' +
+                ", fechaIngreso='" + fechaIngreso + '\'' +
                 ", FechaVencimiento = "+fechaVencimiento+'\''+
                 ", cuota=" + cuota +
                 '}';

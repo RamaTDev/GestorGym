@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<TabPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<TabPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.rama.gestorusuariosgym.controller.MainController">
 
     <tabs>
         <Tab closable="false" text="GESTOR">
@@ -51,9 +51,9 @@
                         </Label>
                         <HBox alignment="CENTER" prefHeight="39.0" prefWidth="300.0" spacing="10.0">
                            <children>
-                              <Button mnemonicParsing="false" text="AGREGAR" />
+                              <Button mnemonicParsing="false" onAction="#showAgregar" text="AGREGAR" />
                               <Button mnemonicParsing="false" text="ELIMINAR" />
-                              <Button mnemonicParsing="false" text="MODIFICAR" />
+                              <Button mnemonicParsing="false" onAction="#showModificar" text="MODIFICAR" />
                            </children>
                         </HBox>
                         <HBox alignment="CENTER" layoutX="10.0" layoutY="180.0" prefHeight="39.0" prefWidth="300.0" spacing="10.0">
@@ -83,12 +83,12 @@
                               <TextField promptText="buscar por nombre o por dnii" HBox.hgrow="ALWAYS" />
                            </children>
                         </HBox>
-                        <TableView prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+                        <TableView fx:id="tabla" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
                           <columns>
-                            <TableColumn prefWidth="75.0" text="DNI" />
-                            <TableColumn prefWidth="75.0" text="NOMBRE" />
-                              <TableColumn prefWidth="75.0" text="ESTADO" />
-                              <TableColumn prefWidth="75.0" text="VENCIMIENTO" />
+                            <TableColumn fx:id="colDni" prefWidth="75.0" text="DNI" />
+                            <TableColumn fx:id="colNombre" prefWidth="75.0" text="NOMBRE" />
+                              <TableColumn fx:id="colEstado" prefWidth="75.0" text="ESTADO" />
+                              <TableColumn fx:id="colVencimiento" prefWidth="75.0" text="VENCIMIENTO" />
                           </columns>
                            <columnResizePolicy>
                               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
