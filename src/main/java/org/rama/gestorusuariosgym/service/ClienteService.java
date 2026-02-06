@@ -22,4 +22,13 @@ public class ClienteService implements  IClienteService{
         return clienteDAO.list();
     }
 
+    @Override
+    public void eliminarCliente(Cliente cliente) {
+        clienteDAO.delete(cliente);
+    }
+
+    @Override
+    public void actualizarCliente(Cliente cliente) {
+        clienteDAO.update(cliente);
+    }
 }

@@ -65,8 +65,8 @@
       </HBox>
       <HBox fx:id="ingresoWrapper" spacing="10.0">
          <children>
-            <Label text="Fecha Ingreso" />
-            <Label fx:id="fechaIngreso" text="yyyy/mm/dd" />
+            <Label text="Fecha Ingreso:" />
+            <Label fx:id="fehcaIngreso" text="yyyy/mm/dd" />
          </children>
          <VBox.margin>
             <Insets left="10.0" top="10.0" />
@@ -75,7 +75,7 @@
       <HBox fx:id="estadoWrapper" layoutX="20.0" layoutY="324.0" spacing="10.0">
          <children>
             <Label text="Estado:" />
-            <Label text="..." />
+            <Label fx:id="estado" text="..." />
          </children>
          <VBox.margin>
             <Insets left="10.0" top="10.0" />

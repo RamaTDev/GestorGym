@@ -11,6 +11,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import org.rama.gestorusuariosgym.model.Cliente;
 import org.rama.gestorusuariosgym.service.ClienteService;
 import org.rama.gestorusuariosgym.service.IClienteService;
+import org.rama.gestorusuariosgym.utils.Alert;
 import org.rama.gestorusuariosgym.utils.SceneManager;
 
 import java.io.IOException;
@@ -50,7 +51,7 @@ public class MainController implements Initializable {
         clienteService.obtenerClientes().forEach(System.out::println);
     }
 
-    private  void listarTareas(){
+    private  void listarTabla(){
         clientes.setAll(clienteService.obtenerClientes());
     }
 
@@ -60,7 +61,7 @@ public class MainController implements Initializable {
             FormController formController = SceneManager.getController();
             formController.setAccion(1);
             SceneManager.switchSceneModality("Agregar");
-            listarTareas();
+            listarTabla();
         } catch (IOException e) {
             System.out.println("Error al cargar la scena: "+e.getMessage());
         }
@@ -68,13 +69,36 @@ public class MainController implements Initializable {
 
     public void showModificar(){
         try {
-            SceneManager.setFxmlLoader("form.fxml");
-            FormController formController = SceneManager.getController();
-            formController.setAccion(2);
-            SceneManager.switchSceneModality("Modificar");
+            Cliente clienteSelec = tabla.getSelectionModel().getSelectedItem();
+            if(clienteSelec !=null){
+                SceneManager.setFxmlLoader("form.fxml");
+                FormController formController = SceneManager.getController();
+                formController.setClienteSeleccionado(clienteSelec);
+                formController.setAccion(2);
+
+                SceneManager.switchSceneModality("Modificar");
+            }else{
+                String mensaje = "Error: Debes seleccionar algun cliente.";
+                Alert.error("Error",mensaje);
+            }
         } catch (IOException e) {
             System.out.println("Error al cargar la scena: "+e.getMessage());
         }
+    }
+
+    public void handlerEliminar(){
+        Cliente cliente = tabla.getSelectionModel().getSelectedItem();
+        if(cliente!=null){
+            String mensaje = "Estas seguro de eliminar a: "+cliente.getNombre();
+            boolean res = Alert.confirmation("Eliminar Cliente",mensaje);
+            if(res){
+                clienteService.eliminarCliente(cliente);
+                listarTabla();
+            }
+        }else
+            Alert.error("Error","Ningun cliente seleccionado.");
+
+
     }
 
 

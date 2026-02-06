@@ -52,7 +52,7 @@
                         <HBox alignment="CENTER" prefHeight="39.0" prefWidth="300.0" spacing="10.0">
                            <children>
                               <Button mnemonicParsing="false" onAction="#showAgregar" text="AGREGAR" />
-                              <Button mnemonicParsing="false" text="ELIMINAR" />
+                              <Button mnemonicParsing="false" onAction="#handlerEliminar" text="ELIMINAR" />
                               <Button mnemonicParsing="false" onAction="#showModificar" text="MODIFICAR" />
                            </children>
                         </HBox>

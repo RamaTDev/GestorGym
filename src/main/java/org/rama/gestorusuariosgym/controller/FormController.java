@@ -26,14 +26,17 @@ public class FormController implements Initializable {
     private TextField campoDni;
     @FXML
     private TextField campoContacto;
+    @FXML
+    private TextField estado;
 
 
     @FXML
     private Label nombreForm;
-    @FXML
-    private Label fechaIngreso;
+
     @FXML
     private Label fechaActual;
+    @FXML
+    private Label fehcaIngreso;
 
     @FXML
     private HBox ingresoWrapper;
@@ -45,6 +48,8 @@ public class FormController implements Initializable {
 
     @FXML
     private ChoiceBox<String> choicebox;
+
+    private Cliente clienteSeleccionado;
 
 
     private  final IClienteService clienteService = new ClienteService();
@@ -84,6 +89,11 @@ public class FormController implements Initializable {
     private void setModificar(){
         nombreForm.setText("Modificar Cliente");
         botonAccion.setText("Modificar");
+        campoNombre.setText(clienteSeleccionado.getNombre());
+        campoDni.setText(clienteSeleccionado.getDni());
+        campoContacto.setText(clienteSeleccionado.getContacto());
+        fehcaIngreso.setText(clienteSeleccionado.getFechaIngreso().toString());
+        campoDni.setDisable(true);
     }
 
     private void setAgregar(){
@@ -99,11 +109,26 @@ public class FormController implements Initializable {
 
     private void setSoloVista(){
         nombreForm.setText("Informacion Cliente");
+        fehcaIngreso.setText(clienteSeleccionado.getFechaIngreso().toString());
+        estado.setText(clienteSeleccionado.getEstado());
         //ocultar solo el boton
         botonAccion.setVisible(false);
         botonAccion.setManaged(false);
 
     }
+
+    public void setClienteSeleccionado(Cliente clienteSeleccionado) {
+        this.clienteSeleccionado = clienteSeleccionado;
+    }
+
+    private Cliente clienteCampos(){
+        String nombre = campoNombre.getText();
+        String dni = campoDni.getText();
+        String contacto = campoContacto.getText();
+        Cliente cliente = new Cliente(nombre,dni,contacto,20000);
+        return cliente;
+    }
+
 
     // Accion
     public void handlerAccion(){
@@ -123,15 +148,15 @@ public class FormController implements Initializable {
     //metodos
 
     private void handlerAgregar(){
-       String nombre = campoNombre.getText();
-       String dni = campoDni.getText();
-       String contacto = campoContacto.getText();
-       Cliente cliente = new Cliente(nombre,dni,contacto,20000);
-       clienteService.agregarCliente(cliente);
+        Cliente cliente = clienteCampos();
+        clienteService.agregarCliente(cliente);
        //falta ver como solucionar el tema de la cuota para agregar
     }
 
+
     private void handlerModificar(){
+
+        System.out.println(clienteCampos());
 
     }
 
