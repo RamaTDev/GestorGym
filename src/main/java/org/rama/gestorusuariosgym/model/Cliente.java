@@ -12,17 +12,17 @@ public class Cliente {
     private String contacto;
     private LocalDate fechaIngreso;
     private LocalDate vencimiento;
-    private double cuota;
+    private int cuota;
 
 
-    public Cliente( String nombre, String dni, String contacto,double cuota) {
+    public Cliente( String nombre, String dni, String contacto,int cuota) {
         this.nombre = nombre;
         this.dni = dni;
         this.contacto = contacto;
         this.cuota = cuota;
     }
 
-    public Cliente(int id, String nombre, String dni, String contacto, String fecha, String vencimiento,double cuota) {
+    public Cliente(int id, String nombre, String dni, String contacto, String fecha, String vencimiento,int cuota) {
         this(nombre,dni,contacto,cuota);
         this.fechaIngreso = LocalDate.parse(fecha);
         this.vencimiento = LocalDate.parse(vencimiento);
@@ -62,7 +62,7 @@ public class Cliente {
         return this.vencimiento;
     }
 
-    public double getCuota() {
+    public int getCuota() {
         return cuota;
     }
 
@@ -70,7 +70,7 @@ public class Cliente {
         if(vencimiento == null)
             return "Sin Fecha";
         else
-            return vencimiento.isBefore(fechaIngreso) ? "Inactivo" : "Activo";
+            return LocalDate.now().isAfter(vencimiento) ? "Inactivo" : "Activo";
     }
 
     //fin getters
@@ -88,7 +88,7 @@ public class Cliente {
         this.contacto = contacto;
     }
 
-    public void setCuota(double cuota) {
+    public void setCuota(int cuota) {
         this.cuota = cuota;
     }
 

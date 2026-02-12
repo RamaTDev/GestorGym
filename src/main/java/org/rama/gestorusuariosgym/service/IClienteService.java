@@ -10,5 +10,5 @@ public interface IClienteService {
     List<Cliente> obtenerClientes();
     void eliminarCliente(Cliente cliente);
     void actualizarCliente(Cliente cliente);
-
+    void renovarCliente(Cliente cliente);
 }

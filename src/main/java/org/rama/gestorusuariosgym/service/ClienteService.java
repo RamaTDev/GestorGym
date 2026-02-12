@@ -11,10 +11,14 @@ public class ClienteService implements  IClienteService{
 
     private final IClienteDAO clienteDAO = new ClienteDAO();
 
-    @Override
-    public void agregarCliente(Cliente cliente) {
+    private void setFechas(Cliente cliente){
         cliente.setFechaIngreso(LocalDate.now());
         cliente.setVencimiento(cliente.getFechaIngreso().plusDays(30));
+    }
+
+    @Override
+    public void agregarCliente(Cliente cliente) {
+        setFechas(cliente);
         clienteDAO.insert(cliente);
     }
 
@@ -30,5 +34,11 @@ public class ClienteService implements  IClienteService{
     @Override
     public void actualizarCliente(Cliente cliente) {
         clienteDAO.update(cliente);
+    }
+
+    @Override
+    public void renovarCliente(Cliente cliente) {
+        setFechas(cliente);
+        actualizarCliente(cliente);
     }
 }

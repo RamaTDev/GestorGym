@@ -29,7 +29,7 @@ public class ClienteDAO implements IClienteDAO{
                 String contacto = rs.getString("contacto");
                 String fechaIngreso = rs.getString("fechaIngreso");
                 String vencimiento = rs.getString("vencimiento");
-                double cuota = rs.getDouble("cuota");
+                int cuota = rs.getInt("cuota");
                 Cliente cliente = new Cliente(id,nombre,dni,contacto,fechaIngreso,vencimiento,cuota);
                 clientes.add(cliente);
             }
@@ -58,7 +58,7 @@ public class ClienteDAO implements IClienteDAO{
             ps.setString(1,cliente.getNombre());
             ps.setString(2,cliente.getDni());
             ps.setString(3,cliente.getContacto());
-            ps.setDouble(4,cliente.getCuota());
+            ps.setInt(4,cliente.getCuota());
             ps.setString(5,cliente.getFechaIngreso().toString());
             ps.setString(6,cliente.getVencimiento().toString());
             res=ps.execute();
@@ -99,16 +99,14 @@ public class ClienteDAO implements IClienteDAO{
     @Override
     public boolean update(Cliente cliente) {
         PreparedStatement ps;
-        String sql = "UPDATE clientes SET nombre=? contacto=? cuota=? fechaIngreso=?  WHERE id=?";
+        String sql = "UPDATE clientes SET nombre=? , contacto=?   WHERE id=?";
         Connection con = ConnectionDB.getConnection();
         boolean res = false;
         try {
             ps = con.prepareStatement(sql);
             ps.setString(1,cliente.getNombre());
             ps.setString(2,cliente.getContacto());
-            ps.setDouble(3,cliente.getCuota());
-            ps.setString(4,cliente.getFechaIngreso().toString());
-            ps.setInt(5,cliente.getId());
+            ps.setInt(3,cliente.getId());
             res=ps.execute();
         } catch (Exception e) {
             System.out.println("Error al actualizar: "+e.getMessage());
