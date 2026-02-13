@@ -119,4 +119,29 @@ public class ClienteDAO implements IClienteDAO{
         }
         return res;
     }
+
+    @Override
+    public boolean renew(Cliente cliente) {
+        PreparedStatement ps;
+        String sql = "UPDATE clientes SET  cuota=? , fechaIngreso=? , vencimiento=?   WHERE id=?";
+        Connection con = ConnectionDB.getConnection();
+        boolean res = false;
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setInt(1,cliente.getCuota());
+            ps.setString(2,cliente.getFechaIngreso().toString());
+            ps.setString(3,cliente.getVencimiento().toString());
+            ps.setInt(4,cliente.getId());
+            res=ps.execute();
+        } catch (Exception e) {
+            System.out.println("Error al renovar: "+e.getMessage());
+        }finally {
+            try {
+                con.close();
+            } catch (Exception e) {
+                System.out.println("error al cerrar la base de datos: "+e.getMessage());
+            }
+        }
+        return res;
+    }
 }

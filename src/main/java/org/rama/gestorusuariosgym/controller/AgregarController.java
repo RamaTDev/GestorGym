@@ -15,7 +15,7 @@ public class AgregarController extends BaseController {
     private ChoiceBox<Integer> choiceBox;
 
     public void initialize(){
-        this.choiceBox.getItems().addAll(Config.getCuotas()[0],Config.getCuotas()[1]);
+        this.choiceBox.getItems().addAll(Config.getCuotas());
     }
 
 

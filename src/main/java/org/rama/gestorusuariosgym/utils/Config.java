@@ -20,14 +20,12 @@ public class Config {
     }
 
 
-    public static void escribirConfig(String[] lista){
+    public static void escribirConfig(List<String> lista){
         File archivo = new File("config");
         try {
             FileWriter escrito = new FileWriter(archivo);
             StringBuilder stringBuilder = new StringBuilder();
-            for(String ele : lista)
-                stringBuilder.append(ele).append("\n");
-
+            lista.forEach(ele -> stringBuilder.append(ele).append("\n"));
             stringBuilder.deleteCharAt(stringBuilder.lastIndexOf("\n"));
             escrito.write(stringBuilder.toString());
             escrito.close();
@@ -35,14 +33,12 @@ public class Config {
             System.out.println("Error al escribir: "+e.getMessage());
         }
     }
-    public static void escribirCuotas(int[] lista){
+    public static void escribirCuotas(List<Integer> lista){
         File archivo = new File("cuotas");
         try {
             FileWriter escrito = new FileWriter(archivo);
             StringBuilder stringBuilder = new StringBuilder();
-            for(int ele : lista)
-                 stringBuilder.append(ele).append("\n");
-
+            lista.forEach(ele -> stringBuilder.append(ele).append("\n"));
             stringBuilder.deleteCharAt(stringBuilder.lastIndexOf("\n"));
             escrito.write(stringBuilder.toString());
             escrito.close();
@@ -52,18 +48,16 @@ public class Config {
     }
 
 
-    public static String[] getConfig(){
+    public static List<String> getConfig(){
         File archivo = new File("config");
 
-        String[] lectura = new String[3];
+        List<String> lectura = new ArrayList<>();
 
         try {
             Scanner reader = new Scanner(archivo);
-            int i = 0;
             while(reader.hasNextLine()){
                 String linea = reader.nextLine();
-                lectura[i] = linea;
-                i++;
+                lectura.add(linea);
             }
 
             reader.close();
@@ -73,18 +67,16 @@ public class Config {
         return  lectura;
     }
 
-    public static  int[] getCuotas(){
+    public static  List<Integer> getCuotas(){
         File archivo = new File("cuotas");
 
-        int[] lectura = new int[2];
+        List<Integer> lectura = new ArrayList<>();
 
         try {
             Scanner reader = new Scanner(archivo);
-            int i =0;
             while(reader.hasNextLine()){
-                int linea = reader.nextInt();
-                lectura[i] = linea;
-                i++;
+                Integer linea = reader.nextInt();
+                lectura.add(linea);
             }
 
             reader.close();
@@ -93,5 +85,6 @@ public class Config {
         }
         return  lectura;
     }
+
 
 }

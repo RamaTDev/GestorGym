@@ -39,6 +39,6 @@ public class ClienteService implements  IClienteService{
     @Override
     public void renovarCliente(Cliente cliente) {
         setFechas(cliente);
-        actualizarCliente(cliente);
+        clienteDAO.renew(cliente);
     }
 }

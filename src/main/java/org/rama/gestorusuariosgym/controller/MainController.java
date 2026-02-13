@@ -78,8 +78,8 @@ public class MainController implements Initializable {
     private final IClienteService clienteService = new ClienteService();
     private final FilteredList<Cliente> filteredList = new FilteredList<>(clientes);
     private final SortedList<Cliente> sortedList = new SortedList<>(filteredList);
-    private final String[] configList = Config.getConfig();
-    private final int[] cuotaslist = Config.getCuotas();
+    private final List<String> configList = Config.getConfig();
+    private final List<Integer> cuotaslist = Config.getCuotas();
 
 
     @Override
@@ -232,7 +232,7 @@ public class MainController implements Initializable {
         File file = fileChooser.showOpenDialog(stage);
         if(file!=null){
              String path = file.toURI().toString();
-             this.configList[0] = path;
+             configList.set(0,path);
            // Image img = new Image(file.toURI().toString());
             //this.img.setImage(img);
         }
@@ -243,18 +243,18 @@ public class MainController implements Initializable {
         String propietario = this.nombrePropietario.getText();
         String cuotaTodosLosDias = this.cutaTodosLosDias.getText();
         String cuota3dias = this.cuota3Dias.getText();
-        configList[1]=nombreGym;
-        configList[2]=propietario;
-       cuotaslist[0]=(Integer.parseInt(cuotaTodosLosDias));
-       cuotaslist[1]=(Integer.parseInt(cuota3dias));
+        configList.set(1,nombreGym);
+        configList.set(2,propietario);
+        cuotaslist.set(0,Integer.parseInt(cuotaTodosLosDias));
+        cuotaslist.set(1,Integer.parseInt(cuota3dias));
     }
 
    private void setConfig(){
-       this.img.setImage(new Image(this.configList[0]));
-       this.gym.setText(configList[1].toUpperCase());
-       this.propietario.setText(configList[2]);
-       cuota1.setText("$"+cuotaslist[0]);
-       cuota2.setText("$"+cuotaslist[1]);
+       this.img.setImage(new Image(configList.getFirst()));
+       this.gym.setText(configList.get(1));
+       this.propietario.setText(configList.get(2));
+       cuota1.setText("$"+cuotaslist.getFirst());
+       cuota2.setText("$"+cuotaslist.getLast());
    }
 
     public void handlerGuardadrConfig(){

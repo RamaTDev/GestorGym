@@ -10,4 +10,5 @@ public interface IClienteDAO {
     boolean insert(Cliente cliente);
     boolean delete(Cliente cliente);
     boolean update(Cliente cliente);
+    boolean renew(Cliente cliente);
 }
