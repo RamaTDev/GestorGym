@@ -1,8 +1,5 @@
 package org.rama.gestorusuariosgym.controller;
-import javafx.beans.property.IntegerProperty;
-import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
-import javafx.beans.property.StringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -10,16 +7,23 @@ import javafx.collections.transformation.SortedList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 import org.rama.gestorusuariosgym.model.Cliente;
 import org.rama.gestorusuariosgym.service.ClienteService;
 import org.rama.gestorusuariosgym.service.IClienteService;
 import org.rama.gestorusuariosgym.utils.Alert;
 import org.rama.gestorusuariosgym.utils.Config;
 import org.rama.gestorusuariosgym.utils.SceneManager;
+import java.io.File;
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
 
@@ -53,21 +57,38 @@ public class MainController implements Initializable {
     private ToggleButton toggleActivos;
     @FXML
     private ToggleButton toggleInactivos;
+    @FXML
+    private ImageView img;
 
+    @FXML
+    private TextField nombreGym;
+    @FXML
+    private TextField nombrePropietario;
+    @FXML
+    private TextField cutaTodosLosDias;
+    @FXML
+    private TextField cuota3Dias;
+
+    @FXML
+    private Label gym;
+    @FXML
+    private Label propietario;
 
     private final ObservableList<Cliente> clientes = FXCollections.observableArrayList();
     private final IClienteService clienteService = new ClienteService();
     private final FilteredList<Cliente> filteredList = new FilteredList<>(clientes);
     private final SortedList<Cliente> sortedList = new SortedList<>(filteredList);
+    private final String[] configList = Config.getConfig();
+    private final int[] cuotaslist = Config.getCuotas();
+
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         configTable();
+        setConfig();
         setShowInformacion();
-        cargarCuotas();
         actualizarCantidad();
         searchAndFilters();
-
     }
 
     private void searchAndFilters(){
@@ -119,11 +140,6 @@ public class MainController implements Initializable {
         activos.setText(cant+"");
     }
 
-    private void cargarCuotas(){
-        List<Integer> cuotas = Config.getCuotas();
-        cuota1.setText("$"+cuotas.getFirst());
-        cuota2.setText("$"+cuotas.getLast());
-    }
 
     private void setShowInformacion(){
         tabla.setOnMouseClicked(e -> {
@@ -200,6 +216,53 @@ public class MainController implements Initializable {
             Alert.error("Error","Ningun cliente seleccionado.");
     }
 
+    public void handlerSeleccionar(ActionEvent e){
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Cargar una imagen");
+        fileChooser.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter(
+                        "Imágenes", "*.png", "*.jpg", "*.jpeg"
+                )
+        );
+        fileChooser.setInitialDirectory(
+                new File(System.getProperty("user.home"))
+        );
 
+        Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
+        File file = fileChooser.showOpenDialog(stage);
+        if(file!=null){
+             String path = file.toURI().toString();
+             this.configList[0] = path;
+           // Image img = new Image(file.toURI().toString());
+            //this.img.setImage(img);
+        }
+    }
+
+    public void getCamposConfigTab(){;
+        String nombreGym = this.nombreGym.getText();
+        String propietario = this.nombrePropietario.getText();
+        String cuotaTodosLosDias = this.cutaTodosLosDias.getText();
+        String cuota3dias = this.cuota3Dias.getText();
+        configList[1]=nombreGym;
+        configList[2]=propietario;
+       cuotaslist[0]=(Integer.parseInt(cuotaTodosLosDias));
+       cuotaslist[1]=(Integer.parseInt(cuota3dias));
+    }
+
+   private void setConfig(){
+       this.img.setImage(new Image(this.configList[0]));
+       this.gym.setText(configList[1].toUpperCase());
+       this.propietario.setText(configList[2]);
+       cuota1.setText("$"+cuotaslist[0]);
+       cuota2.setText("$"+cuotaslist[1]);
+   }
+
+    public void handlerGuardadrConfig(){
+        getCamposConfigTab();
+        Config.escribirConfig(configList);
+        Config.escribirCuotas(cuotaslist);
+        setConfig();
+        Alert.confirmation("Informacion","Se guardaron los cambios.");
+    }
 
 }

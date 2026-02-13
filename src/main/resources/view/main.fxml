@@ -26,18 +26,24 @@
                <top>
                   <HBox prefHeight="100.0" prefWidth="800.0" BorderPane.alignment="CENTER">
                      <children>
-                        <ImageView fitHeight="200.0" fitWidth="300.0" pickOnBounds="true">
+                        <ImageView fx:id="img" fitHeight="200.0" fitWidth="300.0" pickOnBounds="true">
                            <image>
                               <Image url="@../img/imgprueba.jpg" />
                            </image>
                         </ImageView>
-                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="5.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label text="NOMBRE GIMNASIO">
+                              <Label fx:id="gym" text="NOMBRE GIMNASIO">
                                  <font>
                                     <Font size="22.0" />
                                  </font>
                               </Label>
+                              <HBox alignment="CENTER" spacing="10.0">
+                                 <children>
+                                    <Label text="PROPIETARIO:" />
+                                    <Label fx:id="propietario" text="nombre" />
+                                 </children>
+                              </HBox>
                            </children>
                         </VBox>
                      </children>
@@ -216,19 +222,19 @@
                         <HBox alignment="CENTER" spacing="10.0">
                            <children>
                               <Label text="NOMBRE GYM:" />
-                              <TextField />
+                              <TextField fx:id="nombreGym" />
                            </children>
                         </HBox>
                         <HBox alignment="CENTER" layoutX="340.0" layoutY="10.0" spacing="10.0">
                            <children>
                               <Label text="PROPIETARIO" />
-                              <TextField />
+                              <TextField fx:id="nombrePropietario" />
                            </children>
                         </HBox>
                         <HBox alignment="CENTER" layoutX="469.0" layoutY="10.0" spacing="10.0">
                            <children>
                               <Label text="CARGAR IMAGEN" />
-                              <Button mnemonicParsing="false" text="SELECCIONAR" />
+                              <Button mnemonicParsing="false" onAction="#handlerSeleccionar" text="SELECCIONAR" />
                            </children>
                         </HBox>
                      </children>
@@ -243,18 +249,18 @@
                         <HBox alignment="CENTER" layoutX="340.0" layoutY="10.0" spacing="10.0">
                            <children>
                               <Label text="TODOS LOS DIAS" />
-                              <TextField />
+                              <TextField fx:id="cutaTodosLosDias" />
                            </children>
                         </HBox>
                         <HBox alignment="CENTER" layoutX="469.0" layoutY="10.0" spacing="10.0">
                            <children>
                               <Label text="3 DIAS" />
-                              <TextField />
+                              <TextField fx:id="cuota3Dias" />
                            </children>
                         </HBox>
                      </children>
                   </HBox>
-                  <Button mnemonicParsing="false" text="GUARDAR CAMBIOS" />
+                  <Button mnemonicParsing="false" onAction="#handlerGuardadrConfig" text="GUARDAR CAMBIOS" />
                </children>
             </VBox>
             </content>

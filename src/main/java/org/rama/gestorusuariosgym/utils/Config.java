@@ -1,9 +1,7 @@
 package org.rama.gestorusuariosgym.utils;
 
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-
 import java.io.*;
+import java.lang.reflect.Type;
 import java.util.*;
 
 public class Config {
@@ -11,8 +9,9 @@ public class Config {
     public static void escribirArchivo(String nombre,String texto){
         File archivo = new File(nombre);
         try {
-            FileWriter escrito = new FileWriter(archivo);
-            escrito.write(texto);
+            FileWriter escrito = new FileWriter(archivo,true);
+            escrito.append(texto);
+            escrito.append(System.lineSeparator());
             escrito.close();
         } catch (IOException e) {
             System.out.println("Error al escribir: "+e.getMessage());
@@ -20,16 +19,51 @@ public class Config {
 
     }
 
-    public static List<String> getConfig(){
+
+    public static void escribirConfig(String[] lista){
+        File archivo = new File("config");
+        try {
+            FileWriter escrito = new FileWriter(archivo);
+            StringBuilder stringBuilder = new StringBuilder();
+            for(String ele : lista)
+                stringBuilder.append(ele).append("\n");
+
+            stringBuilder.deleteCharAt(stringBuilder.lastIndexOf("\n"));
+            escrito.write(stringBuilder.toString());
+            escrito.close();
+        } catch (IOException e) {
+            System.out.println("Error al escribir: "+e.getMessage());
+        }
+    }
+    public static void escribirCuotas(int[] lista){
+        File archivo = new File("cuotas");
+        try {
+            FileWriter escrito = new FileWriter(archivo);
+            StringBuilder stringBuilder = new StringBuilder();
+            for(int ele : lista)
+                 stringBuilder.append(ele).append("\n");
+
+            stringBuilder.deleteCharAt(stringBuilder.lastIndexOf("\n"));
+            escrito.write(stringBuilder.toString());
+            escrito.close();
+        } catch (IOException e) {
+            System.out.println("Error al escribir: "+e.getMessage());
+        }
+    }
+
+
+    public static String[] getConfig(){
         File archivo = new File("config");
 
-        List<String> lectura = new ArrayList<>();
+        String[] lectura = new String[3];
 
         try {
             Scanner reader = new Scanner(archivo);
+            int i = 0;
             while(reader.hasNextLine()){
                 String linea = reader.nextLine();
-                lectura.add(linea);
+                lectura[i] = linea;
+                i++;
             }
 
             reader.close();
@@ -39,16 +73,18 @@ public class Config {
         return  lectura;
     }
 
-    public static  List<Integer> getCuotas(){
+    public static  int[] getCuotas(){
         File archivo = new File("cuotas");
 
-        List<Integer> lectura = new ArrayList<>();
+        int[] lectura = new int[2];
 
         try {
             Scanner reader = new Scanner(archivo);
+            int i =0;
             while(reader.hasNextLine()){
-                Integer linea = reader.nextInt();
-                lectura.add(linea);
+                int linea = reader.nextInt();
+                lectura[i] = linea;
+                i++;
             }
 
             reader.close();
@@ -58,8 +94,4 @@ public class Config {
         return  lectura;
     }
 
-    public static void main(String[] args) {
-        List<Integer> cuotas = getCuotas();
-        cuotas.forEach(System.out::println);
-    }
 }

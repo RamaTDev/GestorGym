@@ -39,7 +39,7 @@ public class InfoController extends BaseController{
 
     public void handlerRenovar(){
         ChoiceDialog<Integer> dialog = new ChoiceDialog<>(this.cliente.getCuota());
-        dialog.getItems().addAll(Config.getCuotas());
+        dialog.getItems().addAll(Config.getCuotas()[0],Config.getCuotas()[1]);
         dialog.setTitle("Renovar");
         dialog.setHeaderText("Selecciona una cuota:");
         dialog.showAndWait().ifPresent(opcion -> {

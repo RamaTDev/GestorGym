@@ -22,4 +22,14 @@ public class Alert {
             Optional<ButtonType> result = alert.showAndWait();
             return result.isPresent() && result.get() == ButtonType.OK;
         }
+
+    public static void information(String titulo, String mensaje){
+        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
+        alert.setTitle(titulo);
+        alert.setHeaderText(null);
+        alert.setContentText(mensaje);
+        //ver como sacar el boton de cancelar
+        alert.showAndWait();
+    }
+
 }

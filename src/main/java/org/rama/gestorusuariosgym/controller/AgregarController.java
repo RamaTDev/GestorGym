@@ -6,6 +6,8 @@ import javafx.scene.control.ChoiceBox;
 import org.rama.gestorusuariosgym.model.Cliente;
 import org.rama.gestorusuariosgym.utils.Config;
 
+import java.util.Arrays;
+
 
 public class AgregarController extends BaseController {
 
@@ -13,7 +15,7 @@ public class AgregarController extends BaseController {
     private ChoiceBox<Integer> choiceBox;
 
     public void initialize(){
-        this.choiceBox.getItems().addAll(Config.getCuotas());
+        this.choiceBox.getItems().addAll(Config.getCuotas()[0],Config.getCuotas()[1]);
     }
 
 
