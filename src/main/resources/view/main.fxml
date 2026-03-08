@@ -235,6 +235,7 @@
                            <children>
                               <Label text="CARGAR IMAGEN" />
                               <Button mnemonicParsing="false" onAction="#handlerSeleccionar" text="SELECCIONAR" />
+                              <Label fx:id="imgpath" style="-fx-text-fill: red;" text="nombreimg" />
                            </children>
                         </HBox>
                      </children>
@@ -260,7 +261,7 @@
                         </HBox>
                      </children>
                   </HBox>
-                  <Button mnemonicParsing="false" onAction="#handlerGuardadrConfig" text="GUARDAR CAMBIOS" />
+                  <Button fx:id="guardarCambios" mnemonicParsing="false" onAction="#handlerGuardadrConfig" text="GUARDAR CAMBIOS" />
                </children>
             </VBox>
             </content>

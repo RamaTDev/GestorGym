@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.Label;
+import org.rama.gestorusuariosgym.utils.Alert;
 import org.rama.gestorusuariosgym.utils.Config;
 import org.rama.gestorusuariosgym.utils.SceneManager;
 
@@ -30,11 +31,15 @@ public class InfoController extends BaseController{
         this.nombreField.setText(this.cliente.getNombre());
         this.dniField.setText(this.cliente.getDni());
         this.contactoField.setText(this.cliente.getContacto());
+        actualizarCampos();
+        this.renovarButton.setDisable(this.cliente.getEstado().equals("Activo"));
+    }
+
+    private void actualizarCampos(){
         this.precioCuota.setText(String.valueOf(this.cliente.getCuota()));
         this.fechaIngreso.setText(this.cliente.getFechaIngreso().toString());
         this.fechaVencimiento.setText(this.cliente.getVencimiento().toString());
         this.estado.setText(this.cliente.getEstado());
-        this.renovarButton.setDisable(this.cliente.getEstado().equals("Activo"));
     }
 
     public void handlerRenovar(){
@@ -45,7 +50,9 @@ public class InfoController extends BaseController{
         dialog.showAndWait().ifPresent(opcion -> {
             this.cliente.setCuota(opcion);
             this.clienteService.renovarCliente(this.cliente);
-            System.out.println("Cliente Renovado");
+            actualizarCampos();
         });
+        Alert.information("Informacion","Cliente renovado con exito.");
+
     }
 }

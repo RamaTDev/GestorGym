@@ -47,6 +47,6 @@
             </HBox>
          </children>
       </HBox>
-      <Button mnemonicParsing="false" onAction="#handlerAgregar" text="AGREGAR" />
+      <Button fx:id="agregarButton" mnemonicParsing="false" onAction="#handlerAgregar" text="AGREGAR" />
    </children>
 </VBox>

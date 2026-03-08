@@ -73,6 +73,10 @@ public class MainController implements Initializable {
     private Label gym;
     @FXML
     private Label propietario;
+    @FXML
+    private Label imgpath;
+    @FXML
+    private Button guardarCambios;
 
     private final ObservableList<Cliente> clientes = FXCollections.observableArrayList();
     private final IClienteService clienteService = new ClienteService();
@@ -86,6 +90,8 @@ public class MainController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         configTable();
         setConfig();
+        bindButton();
+        cargarCamposConfigTab();
         setShowInformacion();
         actualizarCantidad();
         searchAndFilters();
@@ -157,6 +163,7 @@ public class MainController implements Initializable {
                 }
             }
         });
+        listarTabla();
     }
 
     private void configTable(){
@@ -233,8 +240,7 @@ public class MainController implements Initializable {
         if(file!=null){
              String path = file.toURI().toString();
              configList.set(0,path);
-           // Image img = new Image(file.toURI().toString());
-            //this.img.setImage(img);
+             imgpath.setText(path.substring(path.lastIndexOf("/")+1));
         }
     }
 
@@ -247,6 +253,14 @@ public class MainController implements Initializable {
         configList.set(2,propietario);
         cuotaslist.set(0,Integer.parseInt(cuotaTodosLosDias));
         cuotaslist.set(1,Integer.parseInt(cuota3dias));
+    }
+
+    private void cargarCamposConfigTab(){
+        imgpath.setText(configList.getFirst().substring(configList.getFirst().lastIndexOf("/")+1));
+        nombreGym.setText(configList.get(1));
+        nombrePropietario.setText(configList.get(2));
+        cutaTodosLosDias.setText(cuotaslist.getFirst().toString());
+        cuota3Dias.setText(cuotaslist.getLast().toString());
     }
 
    private void setConfig(){
@@ -263,6 +277,15 @@ public class MainController implements Initializable {
         Config.escribirCuotas(cuotaslist);
         setConfig();
         Alert.confirmation("Informacion","Se guardaron los cambios.");
+    }
+
+    private void bindButton(){
+        guardarCambios.disableProperty().bind(
+                nombreGym.textProperty().isEmpty().
+                        or(nombrePropietario.textProperty().isEmpty().
+                                or(imgpath.textProperty().isEmpty().
+                                        or(cutaTodosLosDias.textProperty().isEmpty().
+                                                or(cuota3Dias.textProperty().isEmpty())))));
     }
 
 }
