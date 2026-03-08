@@ -238,8 +238,11 @@ public class MainController implements Initializable {
         Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
         File file = fileChooser.showOpenDialog(stage);
         if(file!=null){
-             String path = file.toURI().toString();
+            // String path = file.toURI().toString();
+             String path = file.getAbsolutePath();
              configList.set(0,path);
+             System.out.println("Ruta seleccionada: "+path);
+             //mostrar parte de la ruta en el selector
              imgpath.setText(path.substring(path.lastIndexOf("/")+1));
         }
     }
@@ -264,11 +267,26 @@ public class MainController implements Initializable {
     }
 
    private void setConfig(){
-       this.img.setImage(new Image(configList.getFirst()));
-       this.gym.setText(configList.get(1));
-       this.propietario.setText(configList.get(2));
-       cuota1.setText("$"+cuotaslist.getFirst());
-       cuota2.setText("$"+cuotaslist.getLast());
+
+        File file = new File(configList.get(0));
+        System.out.printf("el archivo: "+file+" Existe: " +file.exists());
+        //validar si la imagen existe
+        if(file.exists()){
+            String path = file.toURI().toString();
+            this.img.setImage(new Image(path));
+
+        }else{
+            //poner la imagen de prueba
+            String path = getClass().getResource("/img/imgprueba.jpg").toExternalForm();
+            System.out.println(path);
+            this.img.setImage(new Image(path));
+            configList.set(0,path);
+        }
+
+        this.gym.setText(configList.get(1));
+        this.propietario.setText(configList.get(2));
+        cuota1.setText("$"+cuotaslist.getFirst());
+        cuota2.setText("$"+cuotaslist.getLast());
    }
 
     public void handlerGuardadrConfig(){
