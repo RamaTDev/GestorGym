@@ -1,4 +1,6 @@
 package org.rama.gestorusuariosgym.controller;
+import javafx.beans.binding.BooleanBinding;
+import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -90,8 +92,8 @@ public class MainController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         configTable();
         setConfig();
-        bindButton();
         cargarCamposConfigTab();
+        bindButton();
         setShowInformacion();
         actualizarCantidad();
         searchAndFilters();
@@ -241,7 +243,6 @@ public class MainController implements Initializable {
             // String path = file.toURI().toString();
              String path = file.getAbsolutePath();
              configList.set(0,path);
-             System.out.println("Ruta seleccionada: "+path);
              //mostrar parte de la ruta en el selector
              imgpath.setText(path.substring(path.lastIndexOf("/")+1));
         }
@@ -259,6 +260,7 @@ public class MainController implements Initializable {
     }
 
     private void cargarCamposConfigTab(){
+        //cargar solo el nombre
         imgpath.setText(configList.getFirst().substring(configList.getFirst().lastIndexOf("/")+1));
         nombreGym.setText(configList.get(1));
         nombrePropietario.setText(configList.get(2));
@@ -298,12 +300,32 @@ public class MainController implements Initializable {
     }
 
     private void bindButton(){
+        System.out.println(nombreGym.getText());
+        System.out.println(propietario.getText());
+        System.out.println(cuota3Dias.getText());
+        System.out.println(cutaTodosLosDias.getText());
+        System.out.println(imgpath.getText());
+        System.out.println(configList.getFirst().substring(configList.getFirst().lastIndexOf("/")+1));
+
+
+        //validaciones
+        BooleanBinding camposVacios =
+                nombreGym.textProperty().isEmpty()
+                        .or(nombrePropietario.textProperty().isEmpty())
+                        .or(cutaTodosLosDias.textProperty().isEmpty())
+                        .or(cuota3Dias.textProperty().isEmpty());
+
+        BooleanBinding sinCambios =
+                nombreGym.textProperty().isEqualTo(configList.get(1))
+                        .and(nombrePropietario.textProperty().isEqualTo(configList.getLast()))
+                        .and(cutaTodosLosDias.textProperty().isEqualTo(cuotaslist.getFirst().toString()))
+                        .and(cuota3Dias.textProperty().isEqualTo(cuotaslist.getLast().toString()))
+                        .and(imgpath.textProperty().isEqualTo(configList.getFirst().substring(configList.getFirst().lastIndexOf("/")+1)));
+
         guardarCambios.disableProperty().bind(
-                nombreGym.textProperty().isEmpty().
-                        or(nombrePropietario.textProperty().isEmpty().
-                                or(imgpath.textProperty().isEmpty().
-                                        or(cutaTodosLosDias.textProperty().isEmpty().
-                                                or(cuota3Dias.textProperty().isEmpty())))));
+                camposVacios.or(sinCambios)
+        );
+
     }
 
 }
